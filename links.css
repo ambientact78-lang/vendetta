@@ -13,7 +13,6 @@ h1 em { color: #f3b2c0; font-weight: 600; }
 .video { position: relative; width: min(100%, 350px); aspect-ratio: 16 / 9; margin: auto; overflow: hidden; border: 1px solid rgba(255,255,255,.22); background: #14050c; box-shadow: 0 12px 35px #12020a66; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .watch-link { display: inline-block; margin: 8px 0 0; padding: 2px; color: #f5c9d0; font-size: .64rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-.view-count { margin: 2px 0 0; color: #d6a6b2; font-size: .7rem; }
 .destinations { margin-top: clamp(12px, 2vh, 20px); }
 .identity { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .identity span:first-child { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.65rem; line-height: 1; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
