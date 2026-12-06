@@ -44,3 +44,8 @@ html body .mn-header .mn-trigger {position:static;display:flex!important;flex-di
 @media(min-width:700.001px){.mn-header .mn-trigger,.mn-fallback {display:none!important}}
 
 @media(max-width:700px){.mn-header .mn-support-back {display:none}}
+
+@media (min-width:701px) {
+  .mn-header .mn-desktop-actions {display:flex;align-items:center;gap:8px;pointer-events:auto;white-space:nowrap}
+  .site-header > .mn-desktop-profiles {margin-left:auto}
+}
