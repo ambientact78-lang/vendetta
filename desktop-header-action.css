@@ -7,3 +7,5 @@
 .desktop-customer-actions :is(svg,img) {display:block;width:19px;height:19px}
 .desktop-customer-actions > a.desktop-primary-action {padding:0 16px;min-height:44px;color:#250812;background:#f2d8b6;border:0;border-radius:999px;font:600 15px/1.2 system-ui,sans-serif;text-align:center}
 header.site-header:has(.desktop-customer-actions) > .mn-desktop-profiles {display:none!important}
+body:has(> header.desktop-action-bar) {box-sizing:border-box;padding-top:64px}
+body > header.desktop-action-bar {position:fixed;inset:0 0 auto;display:flex!important;max-width:none;height:60px;z-index:20}
