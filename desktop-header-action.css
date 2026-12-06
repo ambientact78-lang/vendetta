@@ -5,7 +5,9 @@
 .desktop-customer-actions > a {position:static;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;transform:none;text-decoration:none;margin:0}
 .desktop-customer-actions > a:not(.desktop-primary-action) {color:inherit;width:36px;height:44px;padding:0}
 .desktop-customer-actions :is(svg,img) {display:block;width:19px;height:19px}
-.desktop-customer-actions > a.desktop-primary-action {padding:0 16px;min-height:44px;color:#250812;background:#f2d8b6;border:0;border-radius:999px;font:600 15px/1.2 system-ui,sans-serif;text-align:center}
+.desktop-customer-actions > a.desktop-primary-action {width:auto;min-height:44px;padding:0 16px;font-family:Manrope,Arial,sans-serif;text-align:center}
+.show-page .desktop-customer-actions .purchase-button {border:0;border-radius:4px;background:var(--blush);color:var(--ink);box-shadow:none;font-size:1rem;letter-spacing:0;text-transform:none}
+.show-page .desktop-customer-actions .purchase-button:is(:hover,:focus-visible) {background:var(--cream)}
 header.site-header:has(.desktop-customer-actions) > .mn-desktop-profiles {display:none!important}
 body:has(> header.desktop-action-bar) {box-sizing:border-box;padding-top:64px}
 body > header.desktop-action-bar {position:fixed;inset:0 0 auto;display:flex!important;max-width:none;height:60px;z-index:20}

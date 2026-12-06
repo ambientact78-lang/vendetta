@@ -10,7 +10,7 @@ function updateDesktopAction() {
   const primary = group.querySelector(".desktop-primary-action");
   const host = document.querySelector("header.site-header");
   const purchase = document.querySelector("main .purchase-button, main .link-button.purchase");
-  if (purchase) { primary.href = purchase.href; primary.textContent = purchase.textContent.trim().replace(/\s+/g," "); }
+  if (purchase) { primary.classList.add(...purchase.classList); primary.href = purchase.href; primary.textContent = purchase.textContent.trim().replace(/\s+/g," "); }
   if (host) {
     host.append(group);
     mounted = group;
