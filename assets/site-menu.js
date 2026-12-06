@@ -56,7 +56,7 @@ function setupNavigation() {
   brand.classList.add('mn-brand');
   navigation.classList.add('mn-desktop');
   mobileSource.classList.add('mn-source');
-  const action = mobileSource.querySelector(settings.action) || document.querySelector(settings.action);
+  const action = mobileSource.querySelector(settings.action) || document.querySelector('main')?.querySelector(settings.action);
   if (action && header.contains(action)) action.classList.add('mn-header-action');
   const panel = document.createElement('dialog');
   panel.id = 'mobile-site-menu';
@@ -107,18 +107,7 @@ function setupNavigation() {
     const mobile = profiles();
     mobile.classList.add('mn-mobile-profiles');
     trigger.before(mobile);
-    if (!fallback) {
-      const desktop = profiles();
-      desktop.classList.add('mn-desktop-profiles');
-      const desktopAction = navigation.querySelector(settings.action) || (header.contains(action) && action);
-      if (desktopAction) {
-        const controls = document.createElement('div');
-        controls.className = 'mn-desktop-actions';
-        desktopAction.before(controls);
-        controls.append(desktop, desktopAction);
 
-      } else bar.append(desktop);
-    }
   }
   const root = document.documentElement;
   const media = matchMedia('(max-width: '+settings.breakpoint+'px)');
