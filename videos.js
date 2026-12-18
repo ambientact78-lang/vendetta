@@ -29,6 +29,7 @@ function showViews(link) {
 }
 
 const films = [poster, ...reel.children].map(link => link.href);
+let playbackOrder = films;
 const spotlight = matchMedia('(min-width: 901px)');
 function updateFeature() {
   showViews(poster);
@@ -54,6 +55,9 @@ function rotateSpotlight() {
     screenArea.querySelector('iframe')?.restorePreview();
     updateFeature();
   }
+  // Start the arrows with this visit's headliner, then its counterpart.
+  playbackOrder = [poster.href, ...films.filter(href => href !== poster.href)];
+  reel.scrollLeft = 0;
 }
 rotateSpotlight();
 reel.querySelectorAll('.clip').forEach(showViews);
@@ -124,6 +128,7 @@ function swapFeature(clip) {
   const position = films.indexOf(clip.href);
   const following = [...reel.children].find(item => films.indexOf(item.href) > position);
   reel.insertBefore(clip, following || null);
+  reel.scrollLeft = 0;
   screenArea.replaceChildren(poster);
 }
 
@@ -147,8 +152,8 @@ function updateControls() {
 function move(direction) {
   // Desktop shows the whole strip, so the arrows advance the feature.
   if (spotlight.matches) {
-    const index = (films.indexOf(poster.href) + direction + films.length) % films.length;
-    [...reel.children].find(link => link.href === films[index]).click();
+    const index = (playbackOrder.indexOf(poster.href) + direction + playbackOrder.length) % playbackOrder.length;
+    [...reel.children].find(link => link.href === playbackOrder[index]).click();
     return;
   }
   const step = reel.children[1].offsetLeft - reel.children[0].offsetLeft;
