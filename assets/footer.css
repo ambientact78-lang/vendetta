@@ -1,0 +1,45 @@
+.site-footer {
+  --muted:color-mix(in srgb,var(--ivory) 80%,var(--night));
+  background:color-mix(in srgb,var(--night) 96%,var(--ivory));
+  padding:36px max(20px, (100% - 1240px)/2) max(10px,env(safe-area-inset-bottom));
+  font-size:15px;
+}
+.footer-groups {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.site-footer .footer-groups h2 {margin:0 0 10px;font:inherit;font-size:16px;font-weight:600;letter-spacing:0;color:var(--blush)}
+.footer-groups section div:not([hidden]) {display:grid;justify-items:start;color:var(--muted)}
+.site-footer a {display:inline-flex;align-items:center;min-height:36px;overflow-wrap:anywhere}
+.footer-groups a:hover {color:var(--blush)}
+.footer-base {
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:24px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted)
+}
+.footer-owner {display:flex;align-items:center;gap:18px}
+.footer-owner .brand {font-size:17px;letter-spacing:.15em;color:var(--ivory)}
+.footer-credit {text-align:center;font-weight:400}
+.footer-credit a {font-weight:600;color:var(--blush);text-decoration:none;background:transparent}
+.footer-credit a:hover {color:color-mix(in srgb,var(--blush) 78%,var(--night))}
+@media(max-width:900px) {
+  .footer-groups {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .site-footer a {min-height:44px}
+  .footer-base {display:grid;grid-template-columns:minmax(0,1fr);justify-content:normal}
+  .footer-credit {justify-self:center}
+}
+@media(max-width:640px) {
+  .site-footer {padding:12px 6vw max(8px,env(safe-area-inset-bottom))}
+  .footer-groups {display:block}
+  .footer-groups section {border-bottom:1px solid var(--line)}
+  .site-footer .footer-groups h2 {margin:0;min-height:48px;align-content:center}
+  .footer-groups button {
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    width:100%;min-height:50px;font:var(--button-font);color:inherit;padding:0;
+    background:none;border:none;cursor:pointer;text-align:left
+  }
+  .footer-groups button:focus-visible {outline:2px solid var(--focus)}
+  .footer-groups button::after {content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:5px}
+  .footer-groups button[aria-expanded=true]::after {transform:rotate(225deg)}
+  .footer-base {margin:0;border:0;justify-items:center;text-align:center;font-size:clamp(11px,3.2vw,13px)}
+  .footer-owner {gap:12px;justify-content:center;flex-wrap:wrap}
+  .footer-owner .brand {font-size:15px}
+  .footer-credit a {max-width:100%;justify-content:center}
+}

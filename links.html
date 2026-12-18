@@ -1,46 +1,82 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#250812">
-    <meta name="description" content="Watch the featured video deep, listen to the music, and get the TRYOUTS EP.">
-    <title>Links — Vendetta</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Manrope:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="links.css">
-    <script src="scroll-reveal.js" defer></script>
-  <link rel="stylesheet" href="./assets/site-menu.css?v=4da9d04d47a9">
-<link rel="stylesheet" media="(min-width: 701px)" href="./desktop-header-action.css?v=53da08e9dac7">
-<script type="module" src="./desktop-header-action.js?v=3cf1f74e4c3e"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Links — Vendetta</title>
+  <meta name="theme-color" content="#101d30">
+  <meta name="description" content="The One, the new single from Vendetta. Listen to TRYOUTS and watch Vendetta’s videos.">
+  <meta property="og:title" content="Links — Vendetta">
+  <meta property="og:image" content="https://vendetta878.com/assets/the-one.jpg">
+  <link rel="canonical" href="https://vendetta878.com/links.html">
+  <meta property="og:url" content="https://vendetta878.com/links.html">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/footer.css">
+  <script defer src="assets/footer.js"></script>
+  <script defer src="assets/preferences.js"></script>
+  <script defer src="release.js"></script>
+  <link rel="stylesheet" href="assets/site-menu.css">
+  <script defer src="assets/site-menu.js"></script>
 </head>
-  <body>
-    <main class="links-page">
-      <section class="feature" aria-labelledby="feature-title">
-        <p class="eyebrow">Out now</p>
-        <h1 id="feature-title">deep</h1>
-        <div class="video">
-          <iframe src="https://www.youtube.com/embed/iHlDU-_M1bU?si=yM5SnFUR8KSMagKe" title="deep — YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-      </section>
-
-      <section class="destinations" data-reveal aria-label="Vendetta links">
-        <div class="identity"><span>Vendetta</span><span>Listen · Watch · Connect</span></div>
-        <a class="link-button purchase" href="https://krisnova13.gumroad.com/l/cnodjv?wanted=true" target="_blank" rel="noopener noreferrer"><span>Buy the EP <small>TRYOUTS</small></span></a>
-        <a class="link-button home" href="index.html"><span>Visit the website</span></a>
-        <div class="link-grid">
-          <a class="link-button" href="https://open.spotify.com/artist/3orquUnBADLYKIZwhU2bjW?si=xbFsuVucQ4eFPCskoPPDcA" target="_blank" rel="noopener noreferrer">Spotify</a>
-          <a class="link-button" href="https://music.apple.com/us/artist/vendetta/6800421364" target="_blank" rel="noopener noreferrer">Apple Music</a>
-          <a class="link-button" href="https://www.youtube.com/@Official-Vendetta" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a class="link-button" href="https://www.instagram.com/kris.kdotz?igsh=ODA4emFtOTk3bWI0" target="_blank" rel="noopener noreferrer">Instagram</a>
-        </div>
-      </section>
-      <footer class="footer" data-reveal>
-        <div>878 Records <span>·</span> Vendetta</div>
-        <a class="footer-credit" href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">Powered by Reimage Business Solutions</a>
-      </footer>
-    </main>
-  <script type="module" src="./assets/site-menu.js?v=d4343e51a140"></script>
+<body class="links">
+<header class="site-header"></header>
+<main>
+<section class="single-feature" id="home">
+  <div class="copy">
+    <p data-status>New single</p>
+    <h1><img src="assets/the-one-title.svg" width="738" height="125" alt="The One"></h1>
+    <div id="single-video">
+      <img class="portrait" src="assets/the-one.jpg" alt="Vendetta in a blue suit and blush shirt under the chandeliers of a hotel lobby">
+    </div>
+    <div class="actions">
+      <a class="button" data-single href="checkout.html">Purchase Now</a>
+      <a class="button secondary" href="index.html">Home</a>
+    </div>
+    <span hidden id="availability">Available at release</span>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <nav class="footer-groups" aria-label="Footer">
+    <section>
+      <h2>Music</h2>
+      <div id="footer-music">
+        <a href="links.html">The One</a>
+        <a href="index.html#listen">TRYOUTS EP</a>
+        <a href="index.html#videos">Music videos</a>
+        <a href="support.html">Support Vendetta</a>
+      </div>
+    </section>
+    <section>
+      <h2>Connecticut</h2>
+      <div id="footer-artist">
+        <a href="connecticut-artist.html">About Vendetta</a>
+        <a href="connecticut-rnb.html">R&amp;B listening guide</a>
+        <a href="support.html#shows">Past shows</a>
+      </div>
+    </section>
+    <section>
+      <h2>Service guides</h2>
+      <div id="footer-guides">
+        <a href="booking.html">Live bookings</a>
+        <a href="collaborations.html">Features &amp; songwriting</a>
+        <a href="downloads.html">Purchases &amp; downloads</a>
+      </div>
+    </section>
+    <section>
+      <h2>Legal &amp; privacy</h2>
+      <div id="footer-legal">
+        <a href="terms.html">Terms of use</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="accessibility.html">Accessibility</a>
+        <a href="cookie-settings.html">Cookie settings</a>
+      </div>
+    </section>
+  </nav>
+  <div class="footer-base">
+    <div class="footer-owner"><a class="brand" href="index.html" aria-label="Vendetta home">Vendetta</a><span>© <time>2026</time> 878 Records</span></div>
+    <div class="footer-credit">Powered by <a href="https://reimagebs.com/">REIMAGE BUSINESS SOLUTIONS</a></div>
+  </div>
+</footer>
 </body>
 </html>

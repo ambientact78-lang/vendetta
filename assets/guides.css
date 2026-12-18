@@ -1,0 +1,49 @@
+.guide-width {width:min(88%,1240px);margin-inline:auto}
+.guide-intro {background:var(--paper);color:var(--night);padding-block:clamp(36px,4.25vw,74px)}
+.guide-intro .guide-width {display:grid;grid-template-columns:46% 1fr;gap:6%;align-items:center}
+.feature-image {width:100%;height:auto;display:block}
+.connecticut-artist .feature-image {aspect-ratio:1.42;object-fit:cover;object-position:center top}
+.downloads .feature-image {max-width:360px;justify-self:center}
+.guide-label {font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px}
+.guide h1 {font-size:clamp(38px,4vw,62px);line-height:1.04;text-wrap:balance;margin:0}
+.lead p:not(.guide-label) {font-size:clamp(17px,1.35vw,21px);line-height:1.5;margin:20px 0 0;max-width:60ch;text-wrap:pretty}
+.guide-intro .guide-action {background:var(--night);border-color:var(--night);color:var(--ivory);margin-top:26px}
+.guide-intro .guide-action:hover {background:var(--line);color:var(--ivory)}
+.guide-intro a:focus-visible {outline-color:var(--night)}
+.policy .guide-intro .guide-width {display:block}
+.policy .guide-label {letter-spacing:.05em}
+.policy .lead p:not(.guide-label) {max-width:76ch}
+.guide-body {padding-block:clamp(34px,4vw,64px)}
+.guide-body h2 {font-size:clamp(23px,2vw,30px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.topic {display:grid;grid-template-columns:30% 1fr;gap:6%;font-size:clamp(16px,1.25vw,18px);line-height:1.62;overflow-wrap:anywhere}
+.topic + .topic,.directed + .topic {margin-top:32px;border-top:1px solid var(--line);padding-top:32px}
+.topic p,.topic ul,.topic blockquote {margin:0;text-wrap:pretty}
+.topic ul {padding-left:19px}
+.topic li::marker {color:var(--blush)}
+.topic li + li {margin-top:8px}
+.topic p + p,.topic blockquote + p {margin-top:16px}
+.topic blockquote {font-size:1.1em;border-left:2px solid var(--blush);padding-left:20px}
+.topic a {color:var(--blush);font-weight:600}
+.topic a:hover {color:var(--ivory)}
+.policy-action {margin:30px 0 0 36%}
+.films {display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
+.films a {font-size:17px;font-weight:500}
+.films img {display:block;width:100%;height:auto;margin-bottom:10px}
+.directed h2 {font-size:clamp(28px,3vw,44px)}
+@media(max-width:800px) {
+  .guide-intro .guide-width {display:block}
+  .feature-image {max-height:320px;object-fit:cover;margin:0 auto 26px}
+  .downloads .feature-image {max-width:290px}
+  .guide-intro {padding-block:28px 34px}
+  .guide-label {margin-bottom:10px}
+  .guide h1 {font-size:clamp(32px,7vw,46px)}
+  .lead p:not(.guide-label) {margin-top:14px}
+  .topic {display:block}
+  .topic h2 {margin-bottom:14px}
+  .policy-action {margin-left:0}
+}
+@media(max-width:600px) {
+  .films {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 4px 12px}
+  .films a {flex:0 0 82%;scroll-snap-align:start}
+  .films a:focus-visible {outline-offset:-3px}
+}

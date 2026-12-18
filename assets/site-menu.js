@@ -1,181 +1,119 @@
-// The public header supplies page-specific links and customer actions.
-const settings = {
-  "header": ".site-header",
-  "brand": ".brand-mark",
-  "navigation": ".header-nav",
-  "action": ".purchase-button, .link-button.purchase",
-  "breakpoint": 700,
-  "profiles": [
-    [
-      "Instagram",
-      "https://www.instagram.com/kris.kdotz"
-    ],
-    [
-      "YouTube",
-      "https://www.youtube.com/@Official-Vendetta"
-    ]
-  ],
-  "fallback": "<a aria-label=\"Vendetta, back to top\" class=\"brand-mark\" href=\"index.html\">Vendetta</a><nav aria-label=\"Main navigation\" class=\"header-nav\" id=\"main-navigation\">\n<a class=\"header-link\" href=\"links.html\">Links</a>\n<a class=\"header-link\" href=\"index.html#videos\">Watch</a>\n<a class=\"header-link\" href=\"index.html#listen\">Listen now</a>\n</nav>",
-  "links": "\n<a class=\"header-link\" href=\"links.html\">Links</a>\n<a class=\"header-link\" href=\"index.html#videos\">Watch</a>\n<a class=\"header-link\" href=\"index.html#listen\">Listen now</a>\n"
-};
-function setupNavigation() {
-  let header = document.querySelector(settings.header);
-  const fallback = !header;
-  if (fallback) {
-    header = document.createElement('header');
-    header.className = 'mn-fallback';
-    header.innerHTML = settings.fallback;
-    document.body.prepend(header);
-  }
-  const brand = header.querySelector(settings.brand) || header.querySelector('a');
-  const bar = brand.parentElement;
-  let navigation = header.querySelector(settings.navigation);
-  if (!navigation) {
-    navigation = document.createElement('nav');
-    navigation.className = 'mn-hidden';
-    const back = header.querySelector('.header-link');
-    if (back) {
-      navigation.append(back.cloneNode(true));
-      back.classList.add('mn-support-back');
-    } else navigation.innerHTML = settings.links;
-    header.append(navigation);
-  }
-  const mobileSource = header.querySelector('.mobileMenu') || navigation;
-  const trigger = header.querySelector('.menu-toggle,.menuBtn,button.menu') || document.createElement('button');
-  if (!trigger.isConnected) bar.append(trigger);
-  trigger.hidden = false;
-  trigger.removeAttribute('onclick');
-  trigger.type = 'button';
-  trigger.classList.add('mn-trigger');
-  trigger.setAttribute('aria-label','Open navigation');
-  trigger.setAttribute('aria-controls','mobile-site-menu');
-  trigger.setAttribute('aria-expanded','false');
-  trigger.innerHTML = '<i></i><i></i><i></i>';
-  header.classList.add('mn-header');
-  bar.classList.add('mn-bar');
-  brand.classList.add('mn-brand');
-  navigation.classList.add('mn-desktop');
-  mobileSource.classList.add('mn-source');
-  const action = mobileSource.querySelector(settings.action) || document.querySelector('main')?.querySelector(settings.action);
-  if (action && header.contains(action)) action.classList.add('mn-header-action');
-  const panel = document.createElement('dialog');
-  panel.id = 'mobile-site-menu';
-  panel.setAttribute('aria-label','Site navigation');
-  panel.innerHTML = '<div class="mn-heading"><button class="mn-close" type="button" aria-label="Close navigation" autofocus></button></div><div class="mn-scroll"><nav class="mn-list" aria-label="Main navigation"></nav></div><div class="mn-credit">POWERED BY <a href="https://reimagebs.com" rel="noopener noreferrer" target="_blank">REIMAGE</a></div>';
-  document.body.append(panel);
-  const close = panel.querySelector('.mn-close');
-  const scroll = panel.querySelector('.mn-scroll');
-  const logo = brand.cloneNode(true);
-  logo.classList.add('mn-logo');
-  logo.removeAttribute('id');
-  close.before(logo);
-  const pairs = new Map();
-  function copyAction(source, parent, className) {
-    const link = source.cloneNode(false);
-    link.removeAttribute('id');
-    link.removeAttribute('style');
-    link.removeAttribute('onclick');
-    link.className = className;
-    link.textContent = source.querySelector('.booking-full')?.textContent || source.textContent.trim();
-    parent.append(link);
-    pairs.set(link,source);
-  }
-  for (const link of mobileSource.querySelectorAll('a[href],button')) {
-    if (link !== action) copyAction(link,panel.querySelector('.mn-list'),'mn-link');
-  }
-  if (action) copyAction(action,scroll,'mn-action');
-  const icons = {
-  "Instagram": "<svg aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"0 0 448 512\" xmlns=\"http://www.w3.org/2000/svg\"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d=\"M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z\"></path></svg>",
-  "YouTube": "<svg aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"0 0 576 512\" xmlns=\"http://www.w3.org/2000/svg\"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d=\"M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z\"></path></svg>"
-};
-  function profiles() {
-    const group = document.createElement('div');
-    group.className = 'mn-profiles';
-    for (const [name,url] of settings.profiles) {
-      const link = document.createElement('a');
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label',name);
-      link.innerHTML = icons[name];
-      group.append(link);
-    }
-    return group;
-  }
-  if (settings.profiles.length) {
-    scroll.append(profiles());
-    const mobile = profiles();
-    mobile.classList.add('mn-mobile-profiles');
-    trigger.before(mobile);
+(() => {
+  const header = document.querySelector('.site-header');
+  const action = document.querySelector('main [data-single], main .guide-action');
+  header.innerHTML = `
+  <a class="brand" href="index.html">Vendetta</a>
+  <nav class="main-nav" aria-label="Main">
+    <a href="music.html">Music</a>
+    <a href="feature.html">Features &amp; Booking</a>
+    <a href="video.html">Video Shoots</a>
+    <a href="admin/">Login</a>
+  </nav>
+  <nav class="profiles" aria-label="Streaming and social links">
+    <a href="https://open.spotify.com/artist/3orquUnBADLYKIZwhU2bjW" target="_blank" rel="noopener noreferrer" aria-label="Vendetta on Spotify" title="Spotify">
+      <img src="assets/spotify.svg" alt="" width="19" height="19">
+    </a>
+    <a href="https://music.apple.com/us/artist/vendetta/6800421364" target="_blank" rel="noopener noreferrer" aria-label="Vendetta on Apple Music" title="Apple Music">
+      <img src="assets/applemusic.svg" alt="" width="19" height="19">
+    </a>
+    <a href="https://www.youtube.com/@Official-Vendetta" target="_blank" rel="noopener noreferrer" aria-label="Vendetta on YouTube" title="YouTube">
+      <img src="assets/youtube.svg" alt="" width="19" height="19">
+    </a>
+    <a href="https://www.instagram.com/kris.kdotz" target="_blank" rel="noopener noreferrer" aria-label="Vendetta on Instagram" title="Instagram">
+      <img src="assets/instagram.svg" alt="" width="19" height="19">
+    </a>
+  </nav>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+  </button>`;
+  const trigger = header.querySelector('.menu-toggle');
+  const profiles = header.querySelector('.profiles');
+  const profileAnchor = document.querySelector('main .actions > a:last-child') || action;
+  if (profiles && profileAnchor) profileAnchor.after(profiles.cloneNode(true));
 
+  const panel = document.createElement('dialog');
+  panel.id = 'mobile-menu';
+  panel.setAttribute('aria-label', 'Site navigation');
+  panel.innerHTML = `
+    <div class="menu-head">
+      <button type="button" class="menu-close" aria-label="Close menu" autofocus>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M21 3L3 21"/></svg>
+      </button>
+    </div>
+    <div class="menu-scroll"></div>
+    <div class="menu-credit">POWERED BY <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></div>`;
+  document.body.append(panel);
+  const close = panel.querySelector('.menu-close');
+  const head = panel.querySelector('.menu-head');
+  const middle = panel.querySelector('.menu-scroll');
+  head.prepend(header.querySelector('.brand').cloneNode(true));
+  const mobileNav = header.querySelector('.main-nav').cloneNode(true);
+  const home = document.createElement('a');
+  home.href = header.querySelector('.brand').href;
+  home.textContent = 'Home';
+  mobileNav.prepend(home);
+  middle.append(mobileNav);
+
+  // release.js has already applied the current page's launch settings.
+  if (action) {
+    const copy = action.cloneNode(true);
+    copy.removeAttribute('data-single');
+    copy.classList.add('menu-action');
+    if (copy.hasAttribute('aria-disabled')) copy.tabIndex = 0;
+    middle.append(copy);
   }
-  const root = document.documentElement;
-  const media = matchMedia('(max-width: '+settings.breakpoint+'px)');
-  const stops = [[667,60],[750,99],[812,140],[844,163],[932,230]];
-  function layout() {
-    if (!media.matches) return;
+  if (profiles) middle.append(profiles.cloneNode(true));
+
+  function layout(rect) {
+    close.style.left = (rect.left + rect.width/2) + 'px';
+    close.style.top = (rect.top + rect.height/2) + 'px';
+  }
+
+  function resize() {
+    if (!panel.open) return;
+    if (!trigger.getClientRects().length) return dismiss();
+    layout(trigger.getBoundingClientRect());
+  }
+  const observer = new ResizeObserver(resize);
+  let savedY = 0;
+  trigger.addEventListener('click', () => {
     const rect = trigger.getBoundingClientRect();
-    const logoRect = brand.getBoundingClientRect();
-    const height = header.getBoundingClientRect().height;
-    root.style.setProperty('--mn-header-height',height+'px');
-    for (const [key,value] of Object.entries({x:rect.left+rect.width/2,y:rect.top+rect.height/2,left:logoRect.left,top:logoRect.top,w:logoRect.width,h:logoRect.height})) panel.style.setProperty('--mn-'+key,value+'px');
-    const picture = brand.querySelector('img');
-    if (picture) {
-      const box = picture.getBoundingClientRect();
-      Object.assign(logo.querySelector('img').style,{width:box.width+'px',height:box.height+'px',objectFit:'contain',filter:getComputedStyle(picture).filter});
-    }
-    if (!panel.open) return;
-    const viewport = panel.getBoundingClientRect().height;
-    let top = 60;
-    for(let i=1;i<stops.length;i++) {
-      const [low,a] = stops[i-1], [high,b] = stops[i];
-      top += (b-a)*Math.max(0,Math.min(1,(viewport-low)/(high-low)));
-    }
-    scroll.style.paddingTop = Math.max(0,top-scroll.getBoundingClientRect().top)+'px';
-  }
-  let position;
-  function dismiss(restoreFocus=true) {
-    if (!panel.open) return;
-    panel.close();
-    root.classList.remove('mn-locked');
-    trigger.setAttribute('aria-expanded','false');
-    window.scrollTo({left:position.x,top:position.y,behavior:'instant'});
-    if (restoreFocus && media.matches) trigger.focus({preventScroll:true});
-  }
-  trigger.addEventListener('click',()=>{
-    position = {x:window.scrollX,y:window.scrollY};
-    layout();
+    savedY = window.scrollY;
+    trigger.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('menu-open');
     panel.showModal();
-    root.classList.add('mn-locked');
-    trigger.setAttribute('aria-expanded','true');
-    layout();
-    scroll.scrollTop = 0;
+    layout(rect);
+    middle.scrollTop = 0;
     close.focus({preventScroll:true});
+    observer.observe(panel);
+    window.addEventListener('resize', resize);
   });
-  close.addEventListener('click',()=>dismiss());
-  panel.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
-  panel.addEventListener('click',event=>{
-    const control = event.target.closest('a,button');
-    if (!control || control===close || control.closest('.mn-credit')) return;
+
+  function dismiss() {
+    if (!panel.open) return;
+    window.removeEventListener('resize', resize);
+    observer.disconnect();
+    panel.close();
+    trigger.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('menu-open');
+    window.scrollTo({top:savedY,behavior:'instant'});
+    if (trigger.getClientRects().length) trigger.focus({preventScroll:true});
+  }
+  close.addEventListener('click', dismiss);
+  panel.addEventListener('cancel', event => {
+    event.preventDefault();
     dismiss();
-    if (pairs.has(control) && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+  });
+  panel.addEventListener('click', event => {
+    if (event.target.closest('a[href]')) dismiss();
+  });
+  panel.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const items = [...panel.querySelectorAll('button, a[href], [tabindex="0"]')];
+    const next = items.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1);
+    if (next < 0 || next >= items.length) {
       event.preventDefault();
-      pairs.get(control).click();
+      items[next < 0 ? items.length-1 : 0].focus();
     }
   });
-  panel.addEventListener('keydown',event=>{
-    if(event.key!=='Tab') return;
-    const items = [...panel.querySelectorAll('button,a[href]')];
-    const index = items.indexOf(document.activeElement);
-    if ((event.shiftKey && index===0) || (!event.shiftKey && index===items.length-1)) {
-      event.preventDefault();
-      items[event.shiftKey ? items.length-1 : 0].focus();
-    }
-  });
-  media.addEventListener('change',()=>{if (!media.matches) dismiss(false); else layout();});
-  new ResizeObserver(layout).observe(header);
-  new ResizeObserver(layout).observe(panel);
-  window.addEventListener('resize',layout);
-}
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setupNavigation,{once:true});
-else setupNavigation();
+})();
