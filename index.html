@@ -18,6 +18,15 @@
   <link rel="stylesheet" href="assets/site-menu.css">
   <script defer src="assets/site-menu.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://vendetta878.com/", "mainEntity": {"@type": "Person", "@id": "https://vendetta878.com/#artist", "name": "Vendetta", "url": "https://vendetta878.com/", "jobTitle": "R&B artist", "sameAs": ["https://www.instagram.com/kris.kdotz", "https://www.youtube.com/@Official-Vendetta", "https://open.spotify.com/artist/3orquUnBADLYKIZwhU2bjW", "https://music.apple.com/us/artist/vendetta/6800421364"]}}</script>
+  <style>
+    @media(min-width:901px){.videos .poster[href*="ie-1s0xk-U8"] .film-info {margin-left:66%; width:31%}}
+    .videos a[href*="ie-1s0xk-U8"] img {object-position:50% 25%}
+    @media(min-width:901px) and (max-width:1150px) {
+      .videos #reel {gap:10px}
+      .videos .clip {aspect-ratio:1.22}
+      .videos .clip span {padding:8px}
+    }
+  </style>
 </head>
 <body class="index">
 <header class="site-header"></header>
@@ -38,18 +47,18 @@
 <section class="videos" id="videos" aria-labelledby="videos-title">
   <h2 id="videos-title">Music videos</h2>
   <div class="screen">
-    <a class="poster" href="https://www.youtube.com/watch?v=Fo9qMPSjpgY" aria-label="Play Come Ride With Me">
-        <img src="assets/videos/Fo9qMPSjpgY.jpg" alt="" loading="lazy">
+    <a class="poster" href="https://www.youtube.com/watch?v=ie-1s0xk-U8" aria-label="Play The One">
+        <img src="assets/the-one.jpg" alt="" loading="lazy">
         <span class="film-info" aria-hidden="true">
-          <strong>Come Ride With Me</strong>
-          <span class="film-byline">Directed by Vendetta<span class="film-views"></span></span>
+          <strong>The One</strong>
+          <span class="film-byline"><span class="film-credit">Vendetta</span><span class="film-views"></span></span>
           <span class="button">Watch Now</span>
         </span>
         <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M14 10L30 20L14 30Z"/></svg></a>
   </div>
   <div class="credits">
-    <h3 aria-live="polite">Come Ride With Me</h3>
-    <a href="https://www.youtube.com/watch?v=Fo9qMPSjpgY" target="_blank" rel="noopener">Watch on YouTube</a>
+    <h3 aria-live="polite">The One</h3>
+    <a href="https://www.youtube.com/watch?v=ie-1s0xk-U8" target="_blank" rel="noopener">Watch on YouTube</a>
   </div>
   <div class="reel-head">
     <h3>More videos</h3>
@@ -59,6 +68,9 @@
     </div>
   </div>
   <nav id="reel" aria-label="Select a featured video">
+    <a class="clip" href="https://www.youtube.com/watch?v=Fo9qMPSjpgY" aria-label="Feature Come Ride With Me">
+        <img src="assets/videos/Fo9qMPSjpgY.jpg" alt="" loading="lazy">
+        <span>Come Ride With Me</span></a>
     <a class="clip" href="https://www.youtube.com/watch?v=-ztHbjthl_A" aria-label="Feature First Pill">
         <img src="assets/videos/-ztHbjthl_A.jpg" alt="" loading="lazy">
         <span>First Pill</span></a>
@@ -76,7 +88,7 @@
         <span>Tryouts</span></a>
   </nav>
 </section>
-<script src="videos.js" defer></script>
+<script src="videos.js?v=one2" defer></script>
 <section class="listen" id="listen" aria-labelledby="listen-title">
   <div class="listen-inner">
     <div class="listen-art" aria-hidden="true">

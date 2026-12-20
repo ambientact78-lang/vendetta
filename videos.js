@@ -31,7 +31,12 @@ function showViews(link) {
 const films = [poster, ...reel.children].map(link => link.href);
 let playbackOrder = films;
 const spotlight = matchMedia('(min-width: 901px)');
+const theOne = 'ie-1s0xk-U8';
+const rotation = ['Fo9qMPSjpgY', '-ztHbjthl_A', theOne];
+const rotateFrom = Date.parse('2027-01-03T05:03:30Z');
 function updateFeature() {
+  poster.querySelector('.film-credit').textContent =
+    poster.href.endsWith(theOne) ? 'Vendetta' : 'Directed by Vendetta';
   showViews(poster);
   poster.querySelector('strong').textContent = title.textContent;
   const count = poster.querySelector('.view-count');
@@ -39,15 +44,16 @@ function updateFeature() {
 }
 // Count homepage loads and restored visits, independent of manual selections.
 function rotateSpotlight() {
-  const key = 'vendetta:nextSpotlight';
-  const firstPill = '-ztHbjthl_A';
-  const ride = 'Fo9qMPSjpgY';
-  let selected = ride;
-  try {
-    selected = localStorage.getItem(key) === firstPill ? firstPill : ride;
-    localStorage.setItem(key, selected === ride ? firstPill : ride);
-  } catch {
-    // Storage may be disabled. The default feature still works.
+  let selected = theOne;
+  if (Date.now() >= rotateFrom) {
+    const key = 'vendetta:threeVideoSpotlight';
+    try {
+      const index = Math.max(0, rotation.indexOf(localStorage.getItem(key)));
+      selected = rotation[index];
+      localStorage.setItem(key, rotation[(index + 1) % rotation.length]);
+    } catch {
+      selected = rotation[Math.floor(Date.now() / 86400000) % rotation.length];
+    }
   }
   const clip = reel.querySelector('.clip[href$="' + selected + '"]');
   if (clip) swapFeature(clip);
@@ -126,7 +132,7 @@ function swapFeature(clip) {
   showViews(clip);
   // Reinsert the outgoing feature in the original queue order.
   const position = films.indexOf(clip.href);
-  const following = [...reel.children].find(item => films.indexOf(item.href) > position);
+  const following = [...reel.children].find(item => item !== clip && films.indexOf(item.href) > position);
   reel.insertBefore(clip, following || null);
   reel.scrollLeft = 0;
   screenArea.replaceChildren(poster);
