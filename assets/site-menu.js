@@ -19,7 +19,7 @@
     <a href="https://www.youtube.com/@Official-Vendetta" target="_blank" rel="noopener noreferrer" aria-label="Vendetta on YouTube" title="YouTube">
       <img src="assets/youtube.svg" alt="" width="19" height="19">
     </a>
-    <a href="https://www.instagram.com/kris.kdotz" target="_blank" rel="noopener noreferrer" aria-label="Vendetta on Instagram" title="Instagram">
+    <a href="https://www.instagram.com/kris.vendetta" target="_blank" rel="noopener noreferrer" aria-label="Vendetta on Instagram" title="Instagram">
       <img src="assets/instagram.svg" alt="" width="19" height="19">
     </a>
   </nav>
