@@ -13,25 +13,27 @@
     ctx.scale(scale,scale);
     const mobile = w <= 760;
     const tint = ctx.createLinearGradient(0,0,w,0);
-    for (const [at,alpha] of [[0,1],[.12,.92],[.28,.15],[.5,.025],[.72,.15],[.9,.94],[1,1]])
+    for (const [at,alpha] of [[0,.32],[.12,.92],[.28,.15],[.5,.025],[.72,.15],[.9,.94],[1,.32]])
       tint.addColorStop(at,'rgba(255,169,125,'+alpha+')');
     ctx.strokeStyle = tint;
-    ctx.globalCompositeOperation = 'lighter';
+    // Blend overlapping lines without adding light at the intersections.
+    ctx.globalCompositeOperation = 'source-over';
     const envelope = i => levels[Math.min(179,Math.max(0,i))]/100;
     const points = Array.from({length:360},(_,i)=>{
       const x=i/359, k=Math.floor(x*179);
       const amplitude=(envelope(k-1)+2*envelope(k)+envelope(k+1))/4;
       return {x,amplitude};
     });
-    for(let n=0;n<52;n++){
-      const t=n/51;
-      ctx.globalAlpha = .11+.22*Math.pow(Math.cos(t*Math.PI),8);
-      ctx.lineWidth = n%9===0 ? 1.3 : .75;
+    for(let n=0;n<26;n++){
+      const t=n/25;
+      ctx.globalAlpha = .18+.17*Math.pow(Math.cos(t*Math.PI),8);
+      ctx.lineWidth = 1;
       ctx.beginPath();
       for(const {x,amplitude} of points){
-        const phase=x*Math.PI*4.5 + t*2.7;
-        const wave=Math.sin(phase)*.18 + Math.sin(phase*1.62+t)*.085;
-        const y=(mobile ? .39 : .5) + (wave+(t-.5)*.25)*(.65+amplitude*.55)*(mobile ? .75 : 1);
+        const phase=x*Math.PI*4.5 + 1.35;
+        const wave=Math.sin(phase)*.18 + Math.sin(phase*1.62+.5)*.085;
+        const spread=.08+.36*Math.pow(Math.sin(phase+.55),2);
+        const y=(mobile ? .39 : .5) + (wave+(t-.5)*spread)*(.65+amplitude*.55)*(mobile ? .65 : .76);
         ctx.lineTo(x*w,y*h);
       }
       ctx.stroke();

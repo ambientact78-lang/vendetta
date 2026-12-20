@@ -1,18 +1,15 @@
 .index .hero {
   overflow:hidden;
-  background:radial-gradient(ellipse at 52% 48%,#1c2a43 0%,#0c192c 52%,#071324 90%);
+  background:#0c192c;
   min-height:clamp(405px,55svh,710px);
   padding:44px 20px;
 }
-.index .hero::before {
-  background:radial-gradient(ellipse 30% 44% at 0 62%,#ec87672a,transparent),
-    radial-gradient(ellipse 33% 43% at 100% 42%,#eb936c2e,transparent);
-}
+.index .hero::before {content:none}
 .hero .sound {position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .index .hero .copy [data-status] {display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:.32em;margin-bottom:22px;font-size:12px}
 .hero [data-status]::before,.hero [data-status]::after {content:"";width:44px;height:1px;background:var(--blush);opacity:.65}
 .index .hero .copy h1 {margin:0 auto 38px}
-.index .hero h1 img {width:min(51vw,790px);filter:drop-shadow(0 4px 24px #e9986d24)}
+.index .hero h1 img {width:min(51vw,790px)}
 .index .hero .actions {flex-direction:row;gap:14px}
 .index .hero .actions .button {width:204px;min-height:50px;gap:9px}
 @media(max-width:760px) {
