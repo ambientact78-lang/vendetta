@@ -13,7 +13,7 @@
     ctx.scale(scale,scale);
     const mobile = w <= 760;
     const tint = ctx.createLinearGradient(0,0,w,0);
-    for (const [at,alpha] of [[0,.32],[.12,.92],[.28,.15],[.5,.025],[.72,.15],[.9,.94],[1,.32]])
+    for (const [at,alpha] of [[0,.32],[.12,.92],[.28,.24],[.5,.04],[.72,.24],[.9,.94],[1,.32]])
       tint.addColorStop(at,'rgba(255,169,125,'+alpha+')');
     ctx.strokeStyle = tint;
     // Blend overlapping lines without adding light at the intersections.
@@ -26,7 +26,7 @@
     });
     for(let n=0;n<26;n++){
       const t=n/25;
-      ctx.globalAlpha = .18+.17*Math.pow(Math.cos(t*Math.PI),8);
+      ctx.globalAlpha = .32+.22*Math.pow(Math.cos(t*Math.PI),8);
       ctx.lineWidth = 1;
       ctx.beginPath();
       for(const {x,amplitude} of points){
