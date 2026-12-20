@@ -87,9 +87,7 @@ function playFeatured(event) {
     return;
   }
   event.preventDefault();
-  if (!spotlight.matches) {
-    screenArea.scrollIntoView({block:'start', behavior:'instant'});
-  }
+  screenArea.scrollIntoView({block:'start', behavior:'instant'});
   const existing = screenArea.querySelector('iframe');
   if (existing) {
     existing.focus({preventScroll:true});
@@ -113,7 +111,7 @@ function playFeatured(event) {
 
 poster.addEventListener('click', playFeatured);
 document.querySelector('.hero a[href="#videos"]').addEventListener('click', event => {
-  if (!spotlight.matches) playFeatured(event);
+  playFeatured(event);
 });
 
 function swapFeature(clip) {
@@ -125,7 +123,7 @@ function swapFeature(clip) {
   [cover.src, photo.src] = [photo.src, cover.src];
   [title.textContent, label.textContent] = [label.textContent, title.textContent];
   poster.setAttribute('aria-label', 'Play ' + title.textContent);
-  clip.setAttribute('aria-label', 'Feature ' + label.textContent);
+  clip.setAttribute('aria-label', 'Play ' + label.textContent);
   youtube.href = poster.href;
   document.querySelector('.credits .view-count')?.remove();
   updateFeature();
@@ -141,10 +139,9 @@ function swapFeature(clip) {
 reel.addEventListener('click', event => {
   const clip = event.target.closest('.clip');
   if (!clip || !localClick(event)) return;
-  event.preventDefault();
+  if (!window.allowVideoEmbed()) return;
   swapFeature(clip);
-  poster.focus({preventScroll:true});
-  screenArea.scrollIntoView({block:'nearest'});
+  playFeatured(event);
 });
 
 function updateControls() {
@@ -159,7 +156,8 @@ function move(direction) {
   // Desktop shows the whole strip, so the arrows advance the feature.
   if (spotlight.matches) {
     const index = (playbackOrder.indexOf(poster.href) + direction + playbackOrder.length) % playbackOrder.length;
-    [...reel.children].find(link => link.href === playbackOrder[index]).click();
+    const clip = [...reel.children].find(link => link.href === playbackOrder[index]);
+    if (clip) swapFeature(clip);
     return;
   }
   const step = reel.children[1].offsetLeft - reel.children[0].offsetLeft;
